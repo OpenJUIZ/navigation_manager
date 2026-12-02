@@ -1,7 +1,7 @@
 """ナビゲーション一式を .juizapp から起動する(navigation-manager stack)。
 
-    navigation-manager stack mobile_sim-0.3.7.juizapp localization_amcl-0.1.5.juizapp \\
-        planner_dijkstra-0.2.4.juizapp planner_dwa-0.1.4.juizapp navigation_hub-0.3.6.juizapp [--map map.yaml]
+    navigation-manager stack mobile_sim-0.3.8.juizapp localization_amcl-0.1.7.juizapp \\
+        planner_dijkstra-0.2.6.juizapp planner_dwa-0.1.6.juizapp navigation_hub-0.3.7.juizapp [--map map.yaml]
 
 navigation_hub を根にした 1 本の木の形で、決まった順に起動する。最後に navigation_manager(HTTP 8005、画面つき)を起動する。
 
@@ -12,7 +12,7 @@ navigation_hub を根にした 1 本の木の形で、決まった順に起動�
 1. mobile_sim(基礎)        juiz run
 2. localization_amcl        juiz run(依存の mobile_sim に IPC でつなぐ)
 3. planner_dijkstra         juiz run --depend mobile_sim=none --remap amcl_pose=nav/amcl_pose
-4. planner_dwa              juiz run --depend mobile_sim=none --remap odom=nav/odom ...(bridge は環境変数を空にして切る)
+4. planner_dwa              juiz run --depend mobile_sim=none --remap odom=nav/odom ...
 5. navigation_hub           juiz run(依存の localization_amcl と、葉の 2 つに IPC でつなぐ)
 6. navigation_manager       この Python で動かす。各アプリを HTTP で呼ぶ
 
