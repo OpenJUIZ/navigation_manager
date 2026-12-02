@@ -21,7 +21,6 @@ DWA_CONF = """
 "containers":
   - "type_name": "dwa"
     "name": "dwa0"
-    "bridge": { "amcl": "http://localhost:8002" }
     "processes":
       - { "type_name": "dwa_step", "name": "step0", "subscribes": { "odom": "odom", "scan": "scan", "x": "other" },
           "publishes": ["cmd_vel"] }
@@ -39,16 +38,14 @@ def make_package(path: Path, name: str, extra=None, version="0.1.0"):
 
 class LeafTest(unittest.TestCase):
     def test_bundled_rules(self):
-        # リポジトリの app/leaves の置き換えで、subsystems が消え、トピック名とコンテナの引数が替わる
+        # リポジトリの app/leaves の置き換えで、subsystems が消え、トピック名が替わる
         import yaml
         rules = yaml.safe_load((ROOT / "app" / "leaves" / "planner_dwa.yaml").read_text(encoding="utf-8"))
         conf = yaml.safe_load(DWA_CONF)
         leaf = make_leaf(conf, rules)
         self.assertNotIn("subsystems", leaf)
         self.assertIn("subsystems", conf)  # 元は変えない
-        c = leaf["containers"][0]
-        self.assertIsNone(c["bridge"])
-        p = c["processes"][0]
+        p = leaf["containers"][0]["processes"][0]
         self.assertEqual(p["subscribes"], {"odom": "nav/odom", "scan": "nav/scan", "x": "other"})
         self.assertEqual(p["publishes"], ["cmd_vel_dwa"])
         self.assertEqual(leaf["brokers"], conf["brokers"])
@@ -75,7 +72,7 @@ class LeafTest(unittest.TestCase):
             cmd, env = leaf_run_command("juiz", app, dwa)
             self.assertIn("cmd_vel=cmd_vel_dwa", cmd)
             self.assertIn("lidar_mount=nav/lidar_mount", cmd)
-            self.assertEqual(env, {"DWA_BRIDGE_AMCL_URL": "", "DWA_BRIDGE_PLANNER_URL": ""})
+            self.assertEqual(env, {})
 
     def test_juiz_version(self):
         with tempfile.TemporaryDirectory() as d:

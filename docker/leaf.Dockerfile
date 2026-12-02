@@ -22,7 +22,4 @@ FROM base
 ARG APP
 COPY --from=conf /work/leaf.conf /opt/${APP}/leaf.conf
 ENV NAV_LEAF_CONF=/opt/${APP}/leaf.conf
-# planner_dwa の bridge(AMCL・planner を HTTP で読みに行く仕組み)は葉では使わない
-ENV DWA_BRIDGE_AMCL_URL=
-ENV DWA_BRIDGE_PLANNER_URL=
 ENTRYPOINT ["sh", "-c", "exec juiz -f \"$NAV_LEAF_CONF\" -d \"$@\"", "--"]
