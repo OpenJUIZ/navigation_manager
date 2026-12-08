@@ -11,9 +11,9 @@ It runs the goal → plan → follow → arrive state machine over HTTP and serv
 Download the five `.juizapp` packages from the Releases of each repository, then:
 
 ```
-pip install juiz-cli==0.8.1 navigation-manager
-navigation-manager stack mobile_sim-0.3.8.juizapp localization_amcl-0.1.7.juizapp \
-    planner_dijkstra-0.2.6.juizapp planner_dwa-0.1.6.juizapp navigation_hub-0.3.7.juizapp [--map map.yaml]
+pip install juiz-cli==0.12.0 navigation-manager
+navigation-manager stack mobile_sim-0.3.9.juizapp localization_amcl-0.1.8.juizapp \
+    planner_dijkstra-0.2.7.juizapp planner_dwa-0.1.7.juizapp navigation_hub-0.3.8.juizapp [--map map.yaml]
 ```
 
 `navigation-manager stack` starts the apps in the order the stack needs (navigation_hub as the root of one tree),
