@@ -21,9 +21,9 @@ navigation_manager (Python) ── HTTP ──→ 4 つのアプリ
 公開版の .juizapp と pip だけで動く(ビルドも clone も要らない)。Linux・macOS・Windows で同じ。
 
 ```
-pip install juiz-cli==0.8.1 navigation-manager
-navigation-manager stack mobile_sim-0.3.8.juizapp localization_amcl-0.1.7.juizapp \
-    planner_dijkstra-0.2.6.juizapp planner_dwa-0.1.6.juizapp navigation_hub-0.3.7.juizapp
+pip install juiz-cli==0.12.0 navigation-manager
+navigation-manager stack mobile_sim-0.3.9.juizapp localization_amcl-0.1.8.juizapp \
+    planner_dijkstra-0.2.7.juizapp planner_dwa-0.1.7.juizapp navigation_hub-0.3.8.juizapp
 ```
 
 .juizapp はそれぞれのリポジトリの Releases から取る

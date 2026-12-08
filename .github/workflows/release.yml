@@ -20,10 +20,10 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   # 一式の確かめ(navigation-manager stack --test)に使う公開版
-  MOBILE_SIM_VERSION: "0.3.8"
-  AMCL_VERSION: "0.1.7"
-  DIJKSTRA_VERSION: "0.2.6"
-  DWA_VERSION: "0.1.6"
+  MOBILE_SIM_VERSION: "0.3.9"
+  AMCL_VERSION: "0.1.8"
+  DIJKSTRA_VERSION: "0.2.7"
+  DWA_VERSION: "0.1.7"
 
 jobs:
   versions:
